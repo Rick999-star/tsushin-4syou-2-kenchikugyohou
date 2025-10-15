@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建設業法 練習問題 (30問)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .quiz-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .answer-block {
+            display: none;
+        }
+        .answer-block.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">建設業法 練習問題</h1>
+            <p class="mt-2 text-gray-600 dark:text-gray-400">各問題のボタンをクリックして、解答と解説を確認しましょう。</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- Questions will be dynamically inserted here by JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12">
+            <a href="index.html" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out">
+                トップページに戻る
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            { question: "建設業者が2つ以上の都道府県に営業所を設置して営業しようとする場合、許可権者は（　　）である。", answer: "国土交通大臣", explanation: "複数の都道府県に営業所を持つ場合、国土交通大臣の許可が必要です。" },
+            { question: "営業所が1つの都道府県内のみに置かれている場合、許可権者は（　　）である。", answer: "都道府県知事", explanation: "営業所が1つの都道府県内に収まる場合、その知事の許可が必要です。" },
+            { question: "建設業の許可は、下請契約の金額によって（　　）と（　　）の2つに区分される。", answer: "一般建設業、特定建設業", explanation: "この区分は、元請業者が下請業者に発注する工事の合計額に基づきます。" },
+            { question: "発注者から直接請け負った一件の建設工事につき、下請代金の総額が5,000万円以上（建築一式工事の場合は8,000万円以上）となる下請契約を締結して施工しようとする者は、（　　）の許可を受けなければならない。", answer: "特定建設業", explanation: "元請として、一定額以上の工事を下請に出す場合には、特定建設業の許可が必要です。金額は資料に記載の令和7年（2025年）の改正後のものです。" },
+            { question: "建設業の許可業種は全部で（　　）種ある。", answer: "29", explanation: "建設業法では、建設工事は29の種類に分類されています。" },
+            { question: "施工技術の総合性などを考慮して政令で定められている7つの業種を（　　）という。", answer: "指定建設業", explanation: "特に高度な技術が求められる7つの業種が指定建設業として定められています。" },
+            { question: "次のうち、指定建設業に含まれないものはどれか。<br>① 土木工事業<br>② 建築工事業<br>③ 電気通信工事業<br>④ 管工事業", answer: "③ 電気通信工事業", explanation: "指定建設業は土木、建築、電気、管、鋼構造物、舗装、造園の7業種です。電気通信工事業は含まれません。" },
+            { question: "工事1件の請負代金が（　　）円未満の建設工事のみを請け負う場合は、建設業の許可は不要である。", answer: "500万", explanation: "請負代金が500万円未満の工事（建築一式工事を除く）は「軽微な建設工事」とされ、許可は不要です。" },
+            { question: "建築一式工事の場合、許可が不要な軽微な建設工事とは、工事1件の請負代金が1,500万円未満、または延べ面積が（　　）㎡未満の木造住宅工事である。", answer: "150", explanation: "建築一式工事における軽微な工事の基準の一つです。" },
+            { question: "元請負人は、下請負人から工事完成の通知を受けた日から（　　）日以内に、その工事の完成を確認するための検査を完了しなければならない。", answer: "20", explanation: "建設業法第24条の4で定められた元請負人の義務です。資料の設問では「30日以内」が誤りとして訂正されています。" },
+            { question: "元請負人は、工事完成後における支払いを受けたときは、当該支払いを受けた日から（　　）か月以内に下請代金を支払わなければならない。", answer: "1", explanation: "元請負人は、支払いを受けた日から1ヶ月以内に下請代金を支払う義務があります。" },
+            { question: "建設業者が請け負った建設工事を施工するときは、当該工事現場における建設工事の施工の技術上の管理をつかさどる者として、（　　）技術者を置かなければならない。", answer: "主任", explanation: "金額の大小にかかわらず、すべての工事現場に主任技術者の配置が義務付けられています。" },
+            { question: "特定建設業者が、発注者から直接請け負った建設工事を施工するために締結した下請契約の請負代金総額が5,000万円以上（建築一式工事の場合は8,000万円以上）の場合に配置しなければならない技術者は（　　）である。", answer: "監理技術者", explanation: "特定建設業者が元請として一定額以上の下請契約を結ぶ場合、主任技術者に代えて監理技術者を配置しなければなりません。" },
+            { question: "公共性のある施設に関する重要な建設工事で、請負金額が4,000万円（建築一式工事の場合は8,000万円）以上の場合、現場に配置する技術者は（　　）でなければならない。", answer: "専任の者", explanation: "公共性の高い重要な工事では、技術者は他の工事と兼務せず、その現場に専任である必要があります。" },
+            { question: "監理技術者になるためには、1級国家資格等を取得後、監理技術者資格者証の交付を受け、さらに国土交通大臣の登録を受けた（　　）を受講しなければならない。", answer: "講習", explanation: "監理技術者になるには、資格者証の交付に加え、定期的な講習の受講が義務付けられています。" },
+            { question: "主任技術者と監理技術者の職務として、誤っているものはどれか。<br>① 施工計画の作成<br>② 工程管理<br>③ 施工体制台帳の作成<br>④ 品質管理", answer: "③ 施工体制台帳の作成", explanation: "施工体制台帳の作成は元請け業者の業務であり、主任技術者や監理技術者の直接の職務ではありません。彼らの職務は施工計画作成、工程管理、品質管理など技術上の管理です。" },
+            { question: "2級電気通信工事施工管理技士の資格を有する者は、（主任技術者／監理技術者）になることができる。", answer: "主任技術者", explanation: "2級電気通信工事施工管理技士は、電気通信工事の主任技術者になることができます。監理技術者になるには1級の資格などが必要です。" },
+            { question: "元請の監理技術者は、自社が下請に出した専門工事の（　　）を兼ねることはできない。", answer: "主任技術者", explanation: "下請の主任技術者は、下請業者が直接雇用する者から選任する必要があり、元請の技術者が兼務することはできません。" },
+            { question: "次のうち、電気通信工事の主任技術者になるための要件として認められていないものはどれか。<br>① 1級電気通信工事施工管理技士<br>② 技術士<br>③ 第3級陸上特殊無線技士<br>④ 大学の指定学科卒業後3年以上の実務経験", answer: "③ 第3級陸上特殊無線技士", explanation: "無線従事者資格は、電気通信工事の主任技術者の要件には含まれていません。" },
+            { question: "工事現場における建設工事の施工に従事する者は、主任技術者又は監理技術者がその職務として行う（　　）に従わなければならない。", answer: "指導", explanation: "現場の作業員は、主任技術者や監理技術者が職務として行う指導に従う義務があります。" },
+            { question: "特定建設業の許可が要求されるのは、（元請／下請）になる場合のみである。", answer: "元請", explanation: "特定建設業の許可は、元請として大規模な下請契約を行う場合にのみ要求されます。" },
+            { question: "下請負人として工事を請け負う場合は、その請負金額にかかわらず（　　）建設業の許可でよい。", answer: "一般", explanation: "下請として工事を行う場合は、受注金額にかかわらず一般建設業の許可で足ります。" },
+            { question: "監理技術者には資格者証の携帯義務があるが、（　　）にはその義務はない。", answer: "主任技術者", explanation: "主任技術者には資格者証自体が存在しないため、携帯義務もありません。" },
+            { question: "元請負人は、請け負った建設工事の施工に必要な工程の細目、作業方法等を定めようとするときは、あらかじめ（　　）の意見をきかなければならない。", answer: "下請負人", explanation: "元請負人が作業方法などを定める際は、あらかじめ下請負人の意見を聞く必要があります。" },
+            { question: "施工体制台帳の作成義務があるのは、（　　）である。", answer: "元請業者", explanation: "施工体制台帳の作成は、元請け業者の業務となります。" },
+            { question: "次のうち、施工体制台帳の記載事項として不要なものはどれか。<br>① 下請負人の健康保険等の加入状況<br>② 監理技術者名と資格内容<br>③ 下請負人の資本金<br>④ 作成建設業者の許可を受けて営む建設業の種類", answer: "③ 下請負人の資本金", explanation: "施工体制台帳に下請負人の資本金を記載する必要はありません。" },
+            { question: "主任技術者の配置について、専任としなければならないのは、下請負金額が（　　）万円（建築一式は7,000万円）以上の場合である。", answer: "3,500", explanation: "資料中の「施工体制台帳」の解説部分に記載されている金額です。" },
+            { question: "建設業の許可の有効期間は（　　）年間である。", answer: "5", explanation: "建設業許可は5年ごとに更新が必要です。" },
+            { question: "元請負人は、前払金の支払いを受けたときは、下請負人に対して、建設工事の着手に必要な費用を前払金として支払うよう適切な（　　）をしなければならない。", answer: "配慮", explanation: "建設業法で定められた元請負人の下請負人に対する配慮義務の一つです。" },
+            { question: "建設業者は、建設工事の注文者から請求があったときは、請負契約が成立するまでの間に、（　　）を交付しなければならない。", answer: "見積書", explanation: "注文者からの請求に応じて、契約前に見積書を交付する義務があります。" }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        quizData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6';
+            
+            card.innerHTML = `
+                <div class="question-header flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100">問題 ${index + 1}</h2>
+                </div>
+                <p class="question-text text-lg text-gray-700 dark:text-gray-300 mb-4">${item.question}</p>
+                <button class="toggle-answer-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                    解答・解説を表示
+                </button>
+                <div class="answer-block mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 border-l-4 border-blue-500 rounded-r-lg">
+                    <p class="font-bold text-blue-600 dark:text-blue-400">【解答】 ${item.answer}</p>
+                    <p class="mt-2 text-gray-600 dark:text-gray-300">${item.explanation}</p>
+                </div>
+            `;
+            
+            quizContainer.appendChild(card);
+        });
+
+        quizContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('toggle-answer-btn')) {
+                const button = e.target;
+                const answerBlock = button.nextElementSibling;
+                
+                answerBlock.classList.toggle('show');
+                
+                if (answerBlock.classList.contains('show')) {
+                    button.textContent = '解答・解説を隠す';
+                    button.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    button.classList.add('bg-gray-500', 'hover:bg-gray-600');
+                } else {
+                    button.textContent = '解答・解説を表示';
+                    button.classList.remove('bg-gray-500', 'hover:bg-gray-600');
+                    button.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
